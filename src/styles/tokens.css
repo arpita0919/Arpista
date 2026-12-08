@@ -1,0 +1,75 @@
+/* ==========================================================================
+   Arpista — design tokens
+   Palette source: Design.md/fba7c373-…jpg (Seashell Pink · Citron Yellow · Glaucous Green)
+   Raw samples from the photo: #D3BDB2 · #9B950B · #97B4BA
+   ========================================================================== */
+
+:root {
+  /* --- Brand palette (raw, as sampled) --- */
+  --seashell: #d3bdb2;
+  --citron: #9b950b;
+  --glaucous: #97b4ba;
+
+  /* --- Role tokens --- */
+  --bg-dark: #16170f;          /* citron taken down to near-black: ink olive */
+  --bg-dark-raised: #22231a;   /* cards / raised surfaces on dark */
+  --bg-light: #f7eee8;         /* seashell pink tinted toward paper */
+  --surface: #eddcd2;          /* seashell pink: cards, dividers, containers */
+  --surface-strong: var(--seashell);
+
+  --accent-primary: var(--citron);   /* fills, active pills, key CTAs */
+  --accent-primary-hover: #b0a910;
+  --accent-primary-ink: #5c5806;     /* citron for text on light (6.4:1) */
+  --accent-primary-bright: #c2ba1a;  /* citron for display text on dark (8.9:1) */
+  --accent-muted: var(--glaucous);   /* borders, eyebrows on dark, metadata */
+  --accent-muted-ink: #46636a;       /* glaucous for text on light (5.6:1) */
+
+  --text-primary: #1d1c14;     /* 14.9:1 on --bg-light */
+  --text-secondary: #5e574f;   /* 6.2:1 on --bg-light */
+  --text-inverse: #f7eee8;     /* 15.8:1 on --bg-dark */
+  --text-inverse-muted: #a9a99a; /* 7.6:1 on --bg-dark */
+
+  --line: rgba(29, 28, 20, 0.14);
+  --line-inverse: rgba(247, 238, 232, 0.14);
+
+  /* --- Type --- */
+  --font-serif: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-eyebrow: 0.75rem;
+  --fs-small: 0.875rem;
+  --fs-body: clamp(1rem, 0.96rem + 0.2vw, 1.0625rem);
+  --fs-lead: clamp(1.0625rem, 1rem + 0.35vw, 1.25rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+  --fs-h2: clamp(2.25rem, 1.6rem + 2.8vw, 4rem);
+  --fs-display: clamp(2.75rem, 1.6rem + 5.4vw, 6.25rem);
+
+  --tracking-caps: 0.16em;
+
+  /* --- Space (8pt) --- */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4rem;
+  --space-7: 6rem;
+  --space-8: 8rem;
+  --section-y: clamp(5rem, 3rem + 8vw, 10rem);
+
+  --gutter: clamp(16px, 4vw, 64px);
+  --container: 1440px;
+
+  /* --- Shape --- */
+  --radius-sm: 10px;
+  --radius-md: 20px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+
+  /* --- Motion --- */
+  --ease-lux: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-reveal: 0.9s;
+  --dur-hover: 600ms;
+  --dur-ui: 350ms;
+  --stagger: 90ms;
+}

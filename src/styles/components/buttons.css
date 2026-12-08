@@ -1,0 +1,160 @@
+/* Pill buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.8rem 1.6rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur-ui) var(--ease-lux),
+    color var(--dur-ui) var(--ease-lux),
+    border-color var(--dur-ui) var(--ease-lux),
+    opacity var(--dur-ui) var(--ease-lux);
+}
+
+.btn--primary {
+  background: var(--accent-primary);
+  color: var(--bg-dark);
+}
+.btn--primary:hover {
+  background: var(--accent-primary-hover);
+}
+
+.btn--cream {
+  background: var(--text-inverse);
+  color: var(--bg-dark);
+}
+.btn--cream:hover {
+  background: var(--accent-primary);
+}
+
+.btn--glaucous {
+  background: var(--accent-muted);
+  color: var(--bg-dark);
+}
+.btn--glaucous:hover {
+  background: #a9c4c9;
+}
+
+.btn--outline {
+  border: 1px solid var(--line);
+  color: var(--text-primary);
+}
+.btn--outline:hover {
+  border-color: var(--text-primary);
+  background: var(--text-primary);
+  color: var(--bg-light);
+}
+.section--dark .btn--outline,
+.btn--outline-inverse {
+  border: 1px solid var(--line-inverse);
+  background: var(--bg-dark-raised);
+  color: var(--text-inverse);
+}
+.section--dark .btn--outline:hover,
+.btn--outline-inverse:hover {
+  border-color: var(--text-inverse);
+  background: var(--text-inverse);
+  color: var(--bg-dark);
+}
+
+.btn .arrow {
+  transition: transform var(--dur-ui) var(--ease-lux);
+}
+.btn:hover .arrow {
+  transform: translateX(3px);
+}
+
+/* Round icon button ------------------------------------------------------- */
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  border-color: color-mix(in srgb, currentColor 22%, transparent);
+  transition:
+    background-color var(--dur-ui) var(--ease-lux),
+    border-color var(--dur-ui) var(--ease-lux);
+}
+.icon-btn:hover {
+  border-color: currentColor;
+}
+.icon-btn svg {
+  width: 18px;
+  height: 18px;
+}
+
+/* Underline link: line is present, retracts and redraws on hover ---------- */
+.link-underline {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  font-weight: 600;
+  font-size: var(--fs-small);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.link-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: currentColor;
+  transform-origin: right;
+}
+.link-underline:hover::after {
+  animation: underline-redraw 0.9s var(--ease-lux);
+}
+@keyframes underline-redraw {
+  0% {
+    transform: scaleX(1);
+    transform-origin: right;
+  }
+  45% {
+    transform: scaleX(0);
+    transform-origin: right;
+  }
+  46% {
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  100% {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+}
+
+/* Draw-in link: no line at rest, draws from the left on hover ------------- */
+.link-draw {
+  position: relative;
+  display: inline-block;
+}
+.link-draw::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.7s var(--ease-lux);
+}
+.link-draw:hover::after,
+.link-draw:focus-visible::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}

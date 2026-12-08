@@ -1,0 +1,44 @@
+/* Scroll reveals: opacity 0→1, translateY(24px)→0, staggered.
+   Hidden state only applies once JS marks the document ready, so no-JS shows everything. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-reveal) var(--ease-lux),
+    transform var(--dur-reveal) var(--ease-lux);
+  transition-delay: calc(var(--i, 0) * var(--stagger));
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Image frames fade in a touch slower */
+.js .media[data-reveal] {
+  transition-duration: 1s, 1s;
+}
+
+/* Parallax uses the independent `translate` property so it composes with
+   hover `transform: scale()` and load animations on the same element. */
+[data-parallax] {
+  will-change: translate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-parallax] {
+    translate: none !important;
+  }
+}

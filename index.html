@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Arpista — Specialty Coffee House &amp; Roastery</title>
+    <meta
+      name="description"
+      content="Arpista is a specialty coffee house and roastery. Single-origin beans, slow pours and a quiet room to drink them in."
+    />
+    <meta name="theme-color" content="#16170f" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      document.documentElement.classList.add("js");
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- ============================== NAV ============================== -->
+    <header class="site-nav" data-theme="dark">
+      <div class="container site-nav__inner">
+        <a class="wordmark" href="#top" aria-label="Arpista home">Arpista</a>
+
+        <nav class="site-nav__primary" aria-label="Primary">
+          <ul class="nav-pills">
+            <li><a href="#top" aria-current="page">Home</a></li>
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#house">Our House</a></li>
+            <li><a href="#promise">Craft</a></li>
+            <li><a href="#journal">Journal</a></li>
+          </ul>
+        </nav>
+
+        <div class="nav-actions">
+          <a class="icon-btn icon-btn--account" href="#" aria-label="Account">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <circle cx="12" cy="8" r="4" />
+              <path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6" stroke-linecap="round" />
+            </svg>
+          </a>
+          <a class="icon-btn" href="#" aria-label="Bag, 0 items">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M5 8h14l-1.2 12H6.2L5 8Z" stroke-linejoin="round" />
+              <path d="M9 8V6a3 3 0 0 1 6 0v2" />
+            </svg>
+          </a>
+          <a class="btn btn--cream" href="#menu">Order Now</a>
+          <button class="icon-btn menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <path d="M4 9h16M4 15h16" stroke-linecap="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu">
+      <ul>
+        <li><a href="#top" style="--i: 0">Home</a></li>
+        <li><a href="#menu" style="--i: 1">Menu</a></li>
+        <li><a href="#house" style="--i: 2">Our House</a></li>
+        <li><a href="#promise" style="--i: 3">Craft</a></li>
+        <li><a href="#journal" style="--i: 4">Journal</a></li>
+      </ul>
+      <a class="btn btn--primary" href="#menu">Order Now</a>
+    </div>
+
+    <main id="main">
+      <!-- ============================== HERO ============================== -->
+      <section class="hero" id="top" data-nav-theme="dark" aria-labelledby="hero-title">
+        <div class="hero__media">
+          <img
+            data-parallax
+            src="https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1600&q=80"
+            srcset="
+              https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=900&q=80   900w,
+              https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=1600&q=80 1600w,
+              https://images.unsplash.com/photo-1442512595331-e89e73853f31?auto=format&fit=crop&w=2400&q=80 2400w
+            "
+            sizes="100vw"
+            alt="A barista pouring water from a gooseneck kettle into a glass pour-over brewer"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="hero__content" data-reveal-group>
+          <span class="chip" data-reveal>Specialty Coffee House &amp; Roastery · Est. 2019</span>
+          <h1 class="hero__title heading-serif" id="hero-title">
+            <span class="line" data-reveal>Slow coffee,</span>
+            <span class="line" data-reveal><em>poured</em> with intention.</span>
+          </h1>
+          <p class="lead hero__lead" data-reveal>
+            Single-origin beans, roasted in small batches and brewed by hand. Every cup at Arpista is made the
+            long way, because that is where the flavour lives.
+          </p>
+          <a class="btn btn--glaucous" href="#menu" data-reveal>
+            Explore the menu
+            <span class="arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+
+        <a class="scroll-cue" href="#house" aria-label="Scroll to the next section">
+          <span aria-hidden="true">Scroll</span>
+          <span class="scroll-cue__track" aria-hidden="true"></span>
+        </a>
+        <span class="hero__corner" aria-hidden="true"></span>
+      </section>
+
+      <!-- ============================== INTRO ============================== -->
+      <section class="section intro" id="house" data-nav-theme="light" aria-labelledby="intro-title">
+        <div class="container intro__grid">
+          <div class="intro__head" data-reveal-group>
+            <span class="eyebrow" data-reveal>01 — Our House</span>
+            <h2 class="intro__statement heading-serif" id="intro-title" data-reveal>
+              A coffee house built around the <em>quiet</em> minutes between the first sip and the last.
+            </h2>
+          </div>
+
+          <div class="intro__tall media" data-reveal>
+            <img
+              data-parallax
+              src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&w=1100&q=80"
+              alt="Steamed milk being poured into a latte, forming a leaf pattern"
+              loading="lazy"
+              style="height: 116%"
+            />
+          </div>
+
+          <div class="intro__side" data-reveal-group>
+            <div class="intro__copy">
+              <p class="lead" data-reveal>
+                Arpista began as a six-seat bar and a single drum roaster. We still work the same way: we buy
+                green coffee directly from growers we know by name and roast it a few kilos at a time.
+              </p>
+              <p data-reveal>
+                Each lot is cupped, adjusted and cupped again until it tastes like the place it came from. Then we
+                slow down even further at the bar, so the cup you are handed is the one the farmer meant.
+              </p>
+              <a class="link-underline" href="#promise" data-reveal>
+                Read our story
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+
+            <dl class="stats" data-reveal>
+              <div><dt>Partner farms</dt><dd>14</dd></div>
+              <div><dt>Origins</dt><dd>9</dd></div>
+              <div><dt>Kilos per batch</dt><dd>12</dd></div>
+            </dl>
+
+            <figure class="intro__small-wrap" style="margin: 0" data-reveal>
+              <div class="intro__small media">
+                <img
+                  data-parallax
+                  src="https://images.unsplash.com/photo-1453614512568-c4024d13c247?auto=format&fit=crop&w=800&q=80"
+                  alt="The Arpista bar with pendant lights, shelves of beans and an espresso machine"
+                  loading="lazy"
+                  style="height: 116%"
+                />
+              </div>
+              <figcaption class="intro__caption"><span>The bar, Calle Lúa</span><span>07:00 — 18:00</span></figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== COLLECTION ============================== -->
+      <section class="section collection" id="menu" data-nav-theme="light" aria-labelledby="menu-title">
+        <p class="collection__backdrop" data-drift="-0.3" aria-hidden="true">Curated Coffee Selection · Curated Coffee</p>
+
+        <div class="container">
+          <div class="collection__head" data-reveal-group>
+            <div>
+              <span class="eyebrow" data-reveal>02 — The Menu</span>
+              <h2 class="heading-serif" id="menu-title" data-reveal>From the <em>bar</em> today</h2>
+            </div>
+            <p class="lead" data-reveal>Four house drinks, each built on a single origin we roast in-house every week.</p>
+          </div>
+
+          <ul class="cards" data-reveal-group>
+            <li data-reveal>
+              <article class="card">
+                <div class="card__media media">
+                  <img
+                    src="https://images.unsplash.com/photo-1610889556528-9a770e32642f?auto=format&fit=crop&w=700&q=80"
+                    alt="A double espresso in a small glass on a saucer"
+                    loading="lazy"
+                  />
+                  <span class="card__rating"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" /></svg
+                    >4.9<span class="visually-hidden"> out of 5</span></span
+                  >
+                </div>
+                <div class="card__body">
+                  <span class="card__label">Espresso</span>
+                  <h3 class="card__title">Ristretto Lúa</h3>
+                  <p class="card__desc">Ethiopia Guji, pulled short. Bergamot, cacao nib and a long honeyed finish.</p>
+                  <div class="card__foot">
+                    <span class="card__price">$4.00</span>
+                    <button class="card__add" type="button" aria-label="Add Ristretto Lúa to bag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-reveal>
+              <article class="card">
+                <div class="card__media media">
+                  <img
+                    src="https://images.unsplash.com/photo-1485808191679-5f86510681a2?auto=format&fit=crop&w=700&q=80"
+                    alt="A flat white with latte art in a white cup on a pale blue saucer"
+                    loading="lazy"
+                  />
+                  <span class="card__rating"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" /></svg
+                    >5.0<span class="visually-hidden"> out of 5</span></span
+                  >
+                </div>
+                <div class="card__body">
+                  <span class="card__label">Milk &amp; Espresso</span>
+                  <h3 class="card__title">House Flat White</h3>
+                  <p class="card__desc">Colombia Huila with silky textured milk. Caramel, red apple, soft and round.</p>
+                  <div class="card__foot">
+                    <span class="card__price">$5.00</span>
+                    <button class="card__add" type="button" aria-label="Add House Flat White to bag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-reveal>
+              <article class="card">
+                <div class="card__media media">
+                  <img
+                    src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&w=700&q=80"
+                    alt="An iced coffee with milk swirling through it in a tall glass"
+                    loading="lazy"
+                  />
+                  <span class="card__rating"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" /></svg
+                    >4.8<span class="visually-hidden"> out of 5</span></span
+                  >
+                </div>
+                <div class="card__body">
+                  <span class="card__label">Cold Brew</span>
+                  <h3 class="card__title">Eighteen-Hour Cold</h3>
+                  <p class="card__desc">Steeped overnight, finished with oat milk. Dark chocolate and a clean, low-acid body.</p>
+                  <div class="card__foot">
+                    <span class="card__price">$5.50</span>
+                    <button class="card__add" type="button" aria-label="Add Eighteen-Hour Cold to bag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+
+            <li data-reveal>
+              <article class="card">
+                <div class="card__media media">
+                  <img
+                    src="https://images.unsplash.com/photo-1587734195503-904fca47e0e9?auto=format&fit=crop&w=700&q=80"
+                    alt="Freshly roasted whole coffee beans in a white bowl"
+                    loading="lazy"
+                  />
+                  <span class="card__rating"
+                    ><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 7 7 .6-5.4 4.7 1.7 7.2L12 17.8 5.7 21.5l1.7-7.2L2 9.6 9 9z" /></svg
+                    >4.9<span class="visually-hidden"> out of 5</span></span
+                  >
+                </div>
+                <div class="card__body">
+                  <span class="card__label">Whole Bean · 250g</span>
+                  <h3 class="card__title">Seasonal Filter Roast</h3>
+                  <p class="card__desc">This month: Kenya Nyeri AA. Blackcurrant, hibiscus and a bright, juicy cup.</p>
+                  <div class="card__foot">
+                    <span class="card__price">$19.00</span>
+                    <button class="card__add" type="button" aria-label="Add Seasonal Filter Roast to bag">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke-linecap="round" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </li>
+          </ul>
+
+          <div class="collection__more" data-reveal>
+            <a class="btn btn--outline" href="#">Explore our full menu</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== DARK BAND ============================== -->
+      <section class="section section--dark band" id="promise" data-nav-theme="dark" aria-labelledby="promise-title">
+        <div class="container">
+          <div class="band__intro" data-reveal-group>
+            <span class="eyebrow" data-reveal>03 — The Craft</span>
+            <h2 class="heading-serif" id="promise-title" data-reveal>Four promises we keep in <em>every</em> cup.</h2>
+          </div>
+
+          <div class="band__split">
+            <div class="band__col" data-reveal-group>
+              <article class="promise" data-reveal>
+                <span class="promise__num" aria-hidden="true">1</span>
+                <h3>Beans we can trace</h3>
+                <p>
+                  We buy green coffee directly from fourteen partner farms and pay well above fair-trade minimums,
+                  so we always know who grew the cup in your hand.
+                </p>
+              </article>
+              <article class="promise" data-reveal>
+                <span class="promise__num" aria-hidden="true">2</span>
+                <h3>A room to slow down in</h3>
+                <p>
+                  Warm light, long tables and no rush. Stay for one espresso or the whole afternoon; the room is
+                  made for both.
+                </p>
+              </article>
+            </div>
+
+            <div class="band__media media" data-reveal>
+              <img
+                data-parallax
+                src="https://images.unsplash.com/photo-1497636577773-f1231844b336?auto=format&fit=crop&w=1000&q=80"
+                alt="A latte with rosetta latte art on a dark wooden table, seen from above"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="band__col band__col--right" data-reveal-group>
+              <article class="promise" data-reveal>
+                <span class="promise__num" aria-hidden="true">3</span>
+                <h3>Brewed to your taste</h3>
+                <p>
+                  Tell us what you like and our baristas will dial a cup around it: brew method, ratio, milk and
+                  temperature.
+                </p>
+              </article>
+              <article class="promise" data-reveal>
+                <span class="promise__num" aria-hidden="true">4</span>
+                <h3>Baristas who roast</h3>
+                <p>
+                  Everyone behind our bar spends time at the roaster too. They know each coffee from green bean to
+                  last drop.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="band__cta" data-reveal>
+            <a class="btn btn--outline" href="#menu">Order Now</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================== GALLERY ============================== -->
+      <section class="section gallery" id="journal" data-nav-theme="light" aria-labelledby="gallery-title">
+        <div class="container">
+          <div class="gallery__head">
+            <div data-reveal-group>
+              <span class="eyebrow" data-reveal>04 — Inside Arpista</span>
+              <h2 class="heading-serif" id="gallery-title" data-reveal>Mornings at the <em>long</em> table</h2>
+            </div>
+            <a class="link-underline" href="#" data-reveal>
+              Follow @arpista.coffee
+              <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+
+          <ul class="gallery__grid">
+            <li class="gallery__item g1" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1521017432531-fbd92d768814?auto=format&fit=crop&w=1000&q=80" alt="A bright café room with wooden tables and a long counter" loading="lazy" />
+                </div>
+                <figcaption><span>The long room</span><span>01</span></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item g2" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=900&q=80" alt="Three hands bringing together cups of coffee over a table" loading="lazy" />
+                </div>
+                <figcaption><span>Saturday cupping</span><span>02</span></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item g3" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1511920170033-f8396924c348?auto=format&fit=crop&w=700&q=80" alt="Espresso portafilters holding ground coffee and whole beans" loading="lazy" />
+                </div>
+                <figcaption><span>Dose &amp; grind</span><span>03</span></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item g4" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1498804103079-a6351b050096?auto=format&fit=crop&w=1400&q=80" alt="A ring of coffee cups at different strengths on a round wooden table" loading="lazy" />
+                </div>
+                <figcaption><span>A cupping flight, light to dark</span><span>04</span></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item g5" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80" alt="Cappuccinos with latte art among potted plants" loading="lazy" />
+                </div>
+                <figcaption><span>The window seats</span><span>05</span></figcaption>
+              </figure>
+            </li>
+            <li class="gallery__item g6" data-reveal>
+              <figure>
+                <div class="media">
+                  <img data-parallax src="https://images.unsplash.com/photo-1600093463592-8e36ae95ef56?auto=format&fit=crop&w=1000&q=80" alt="A garden café terrace with hanging plants and wooden chairs" loading="lazy" />
+                </div>
+                <figcaption><span>The courtyard</span><span>06</span></figcaption>
+              </figure>
+            </li>
+          </ul>
+
+          <aside class="quiz" aria-labelledby="quiz-title" data-reveal>
+            <div class="quiz__body">
+              <span class="eyebrow">Not sure where to start?</span>
+              <h2 class="heading-serif" id="quiz-title">Find out which coffee suits you <em>best</em></h2>
+              <a class="btn btn--outline" href="#">Take the test <span class="arrow" aria-hidden="true">→</span></a>
+            </div>
+            <div class="quiz__media media">
+              <img data-parallax src="https://images.unsplash.com/photo-1447933601403-0c6688de566e?auto=format&fit=crop&w=1000&q=80" alt="" loading="lazy" />
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <!-- ============================== FOOTER ============================== -->
+    <footer class="site-footer" data-nav-theme="dark">
+      <div class="container">
+        <div class="footer__top">
+          <div class="footer__news" data-reveal>
+            <h2 class="heading-serif">Letters from the roastery</h2>
+            <p>One email a month: new origins, brew guides and the occasional invitation to a cupping.</p>
+            <form class="newsletter" action="#" novalidate>
+              <label class="visually-hidden" for="email">Email address</label>
+              <input id="email" type="email" name="email" placeholder="Your email address" autocomplete="email" required />
+              <button type="submit" aria-label="Subscribe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6" stroke-linecap="round" stroke-linejoin="round" /></svg>
+              </button>
+            </form>
+            <p class="newsletter__status" role="status" aria-live="polite"></p>
+          </div>
+
+          <div class="footer__col" data-reveal>
+            <h3>Visit</h3>
+            <address>
+              Arpista Coffee House<br />
+              14 Calle Lúa<br />
+              Daily 07:00 — 18:00
+            </address>
+          </div>
+
+          <div class="footer__col" data-reveal>
+            <h3>House</h3>
+            <ul>
+              <li><a class="link-draw" href="#menu">Menu</a></li>
+              <li><a class="link-draw" href="#house">Our story</a></li>
+              <li><a class="link-draw" href="#promise">The craft</a></li>
+              <li><a class="link-draw" href="#">Wholesale</a></li>
+            </ul>
+          </div>
+
+          <div class="footer__col" data-reveal>
+            <h3>Follow</h3>
+            <ul>
+              <li><a class="link-draw" href="#">Coffee news</a></li>
+              <li><a class="link-draw" href="#">Instagram</a></li>
+              <li><a class="link-draw" href="#">Telegram</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <p class="footer__wordmark" data-fit aria-hidden="true"><span>ARPISTA</span></p>
+
+        <div class="footer__bottom">
+          <span>© <span id="year">2026</span> Arpista Coffee House</span>
+          <ul>
+            <li><a class="link-draw" href="#">Privacy</a></li>
+            <li><a class="link-draw" href="#">Terms</a></li>
+          </ul>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
