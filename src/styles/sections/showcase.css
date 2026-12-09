@@ -1,0 +1,25 @@
+.showcase {
+  border-top: 1px solid var(--line);
+}
+
+.showcase__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: var(--space-4);
+  margin-bottom: var(--space-5);
+}
+.showcase__head h2 {
+  font-size: var(--fs-h2);
+  margin-top: var(--space-2);
+}
+.showcase__head .lead {
+  max-width: 26rem;
+}
+
+@media (max-width: 760px) {
+  .showcase__head {
+    flex-direction: column;
+    align-items: start;
+  }
+}

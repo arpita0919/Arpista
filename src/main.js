@@ -6,6 +6,7 @@ import "./styles/sections/hero.css";
 import "./styles/sections/intro.css";
 import "./styles/sections/collection.css";
 import "./styles/sections/band.css";
+import "./styles/sections/showcase.css";
 import "./styles/sections/gallery.css";
 import "./styles/sections/footer.css";
 import "./styles/motion.css";
@@ -16,6 +17,7 @@ import { initParallax } from "./js/parallax.js";
 import { initNav } from "./js/nav.js";
 import { initFitText } from "./js/fit-text.js";
 import { initNewsletter } from "./js/newsletter.js";
+import { mountCupOrbit } from "./components/cup-orbit/cup-orbit.js";
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -27,5 +29,6 @@ initReveals();
 if (!reducedMotion) initParallax(lenis);
 initFitText();
 initNewsletter();
+document.querySelectorAll("[data-cup-orbit]").forEach((el) => mountCupOrbit(el));
 
 document.getElementById("year").textContent = new Date().getFullYear();

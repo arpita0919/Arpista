@@ -1,0 +1,341 @@
+/* Cup Orbit: scene layers. Uses Arpista tokens with standalone fallbacks. */
+
+.co-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.cup-orbit {
+  --co-ink: var(--text-primary, #1d1c14);
+  --co-muted: var(--text-secondary, #5e574f);
+  --co-ease: var(--ease-lux, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+/* Stage ------------------------------------------------------------------- */
+.co-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  min-height: 320px;
+  max-height: 82vh;
+  overflow: hidden;
+  border-radius: var(--radius-lg, 28px);
+  isolation: isolate;
+  contain: layout paint;
+  background:
+    linear-gradient(180deg, transparent calc(var(--co-horizon) - 0.4%), rgba(255, 255, 255, 0.55) var(--co-horizon), transparent calc(var(--co-horizon) + 1%)),
+    linear-gradient(180deg, #f3e7de 0%, #eddcd2 var(--co-horizon), #e2cdbf var(--co-horizon), #e9d7cb 100%);
+}
+
+/* Paper grain over the whole backdrop */
+.co-stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-image: var(--co-grain);
+  background-size: 240px;
+  mix-blend-mode: multiply;
+  opacity: 0.45;
+  pointer-events: none;
+}
+
+/* Background plane -------------------------------------------------------- */
+.co-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.co-sun {
+  position: absolute;
+  left: 30%;
+  top: -34%;
+  width: 52%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 251, 245, 0.95) 0%, rgba(255, 251, 245, 0.5) 38%, rgba(255, 251, 245, 0) 70%);
+}
+
+/* Window light falling across the scene, drifting very slowly */
+.co-light {
+  position: absolute;
+  inset: -20% -30%;
+  background: repeating-linear-gradient(
+    112deg,
+    transparent 0 70px,
+    rgba(255, 250, 242, 0.55) 70px 125px,
+    transparent 125px 150px
+  );
+  filter: blur(18px);
+  opacity: 0.65;
+  will-change: transform;
+  animation: co-drift 42s ease-in-out infinite alternate;
+}
+@keyframes co-drift {
+  from {
+    transform: translate3d(-4%, 0, 0);
+  }
+  to {
+    transform: translate3d(4%, -2%, 0);
+  }
+}
+
+/* Midground: paper arch the cups enter from behind ------------------------ */
+.co-arch {
+  position: absolute;
+  right: -1%;
+  bottom: calc(100% - var(--co-horizon) - 3%);
+  width: 15%;
+  height: 50%;
+  border-radius: 999px 999px 4px 4px;
+  background-image: var(--co-grain), linear-gradient(100deg, #f1e3da 0%, #e6d2c6 55%, #d9c2b5 100%);
+  background-size: 240px, 100%;
+  background-blend-mode: multiply;
+  box-shadow:
+    inset 5px 0 10px rgba(255, 255, 255, 0.4),
+    -10px 14px 28px -8px rgba(70, 45, 30, 0.22);
+  pointer-events: none;
+}
+.co-arch span {
+  position: absolute;
+  inset: 12% 16% 0;
+  border-radius: 999px 999px 0 0;
+  border: 1px solid rgba(29, 28, 20, 0.08);
+  border-bottom: 0;
+  background: linear-gradient(180deg, rgba(151, 180, 186, 0.18), rgba(151, 180, 186, 0.05));
+}
+.co-arch::after {
+  content: "";
+  position: absolute;
+  left: -10%;
+  right: -10%;
+  bottom: -6%;
+  height: 12%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(52, 36, 24, 0.22), transparent);
+  z-index: -1;
+}
+
+/* Midground: cups and their floor shadows (positioned by JS) -------------- */
+.co-cup {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--co-cup-w);
+  height: var(--co-cup-h);
+  transform-origin: 50% 100%;
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+}
+.co-cup__svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.co-grain {
+  mix-blend-mode: multiply;
+  opacity: 0.55;
+}
+
+.co-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--co-cup-w) * 1.05);
+  height: calc(var(--co-cup-w) * 0.3);
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(52, 36, 24, 0.26), rgba(52, 36, 24, 0.1) 60%, transparent);
+  will-change: transform, opacity;
+  opacity: 0;
+  pointer-events: none;
+}
+/* tighter contact core */
+.co-shadow::after {
+  content: "";
+  position: absolute;
+  inset: 28% 22%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(40, 26, 16, 0.34), transparent);
+}
+
+/* Foreground framing ------------------------------------------------------ */
+.co-front {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  pointer-events: none;
+}
+
+.co-disc {
+  position: absolute;
+  left: -9%;
+  top: 8%;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background-image: var(--co-grain), radial-gradient(circle at 36% 30%, #bcd1d5 0%, #97b4ba 55%, #84a2a8 100%);
+  background-size: 240px, 100%;
+  background-blend-mode: multiply;
+  box-shadow:
+    inset -10px -14px 24px rgba(40, 60, 65, 0.16),
+    inset 8px 8px 14px rgba(255, 255, 255, 0.25),
+    20px 26px 44px -12px rgba(40, 50, 45, 0.35);
+}
+
+.co-ledge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 13%;
+  filter: drop-shadow(0 -5px 10px rgba(70, 45, 30, 0.14));
+}
+.co-ledge span {
+  position: absolute;
+  inset: 0;
+  background-size: 240px, 100%;
+  background-blend-mode: multiply;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+}
+.co-ledge__back {
+  background-image: var(--co-grain), linear-gradient(180deg, #ddc7b9, #d6bfb1);
+  -webkit-mask-image: var(--co-wave-back);
+  mask-image: var(--co-wave-back);
+}
+.co-ledge__front {
+  background-image: var(--co-grain), linear-gradient(180deg, #f2e6dd, #eadacf);
+  -webkit-mask-image: var(--co-wave-front);
+  mask-image: var(--co-wave-front);
+  filter: drop-shadow(0 -3px 6px rgba(70, 45, 30, 0.12));
+}
+
+.co-sprig {
+  position: absolute;
+  right: 0.5%;
+  bottom: 2%;
+  height: 40%;
+  width: auto;
+  overflow: visible;
+  filter: drop-shadow(-8px 10px 12px rgba(50, 45, 10, 0.25));
+}
+
+/* Caption + controls ------------------------------------------------------ */
+.co-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+.co-caption {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.85rem;
+  margin: 0;
+}
+.co-caption__label,
+.co-caption__index,
+.co-hint {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--co-muted);
+}
+.co-caption__name {
+  font-family: var(--font-serif, Georgia, serif);
+  font-size: 1.25rem;
+  color: var(--co-ink);
+}
+.co-controls {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.co-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border: 1px solid var(--line, rgba(29, 28, 20, 0.14));
+  border-radius: 999px;
+  background: transparent;
+  color: var(--co-ink);
+  font: inherit;
+  font-size: 0.875rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background-color 0.35s var(--co-ease),
+    color 0.35s var(--co-ease),
+    border-color 0.35s var(--co-ease);
+}
+.co-toggle:hover {
+  background: var(--co-ink);
+  border-color: var(--co-ink);
+  color: var(--bg-light, #f7eee8);
+}
+.co-toggle svg {
+  width: 16px;
+  height: 16px;
+}
+.co-icon-play,
+.cup-orbit.is-paused .co-icon-pause {
+  display: none;
+}
+.cup-orbit.is-paused .co-icon-play {
+  display: block;
+}
+
+@media (hover: none) {
+  .co-hint {
+    display: none;
+  }
+}
+
+.cup-orbit.is-static .co-controls {
+  display: none;
+}
+
+/* Responsive -------------------------------------------------------------- */
+@media (max-width: 760px) {
+  .co-stage {
+    aspect-ratio: 4 / 5;
+    max-height: none;
+  }
+  .co-arch {
+    width: 22%;
+  }
+  .co-disc {
+    width: 34%;
+    left: -14%;
+  }
+  .co-sprig {
+    height: 30%;
+  }
+  .co-ledge {
+    height: 9%;
+  }
+  .co-bar {
+    align-items: flex-start;
+  }
+  .co-hint {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .co-light {
+    animation: none;
+  }
+}
